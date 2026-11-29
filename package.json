@@ -1,0 +1,46 @@
+{
+  "name": "tadrik-saas",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Tadrik (تادريك) — Egyptian High School Academic Operating System SaaS",
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "bootstrap:admin": "node scripts/bootstrap-admin.mjs",
+    "db:migrate": "node scripts/run-migrations.mjs",
+    "db:seed:demo": "node scripts/seed-demo.mjs",
+    "test:phase2": "node scripts/test-phase2.mjs",
+    "test:phase3": "node scripts/test-phase3.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.6",
+    "@fontsource/inter": "^5.2.6",
+    "@fontsource/jetbrains-mono": "^5.2.6",
+    "@supabase/supabase-js": "^2.119.2",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.83.0",
+    "next": "16.4.6",
+    "pg": "^8.14.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "recharts": "^3.11.2",
+    "tailwind-merge": "^3.0.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.2"
+  }
+}
