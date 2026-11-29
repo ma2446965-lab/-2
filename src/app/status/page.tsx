@@ -18,9 +18,9 @@ export default async function StatusPage() {
     ]);
     subjectsCount = subRes.rows[0]?.c ?? 0;
     plansCount = planRes.rows[0]?.c ?? 0;
-  } catch (err) {
+  } catch {
     statusText = 'Degraded';
-    errorDetail = (err as Error).message;
+    errorDetail = 'تعذر الوصول إلى قاعدة البيانات مؤقتاً.';
   }
 
   return (
