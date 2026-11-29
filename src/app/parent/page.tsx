@@ -20,17 +20,22 @@ export default async function ParentPortalPage() {
   ]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen">
       <AppShellHeader
         brandAr={cfg.brand.name_ar}
         brandEn={cfg.brand.name_en}
         homeHref="/parent"
         userName={session.user.fullName}
         roleLabel="بوابة ولي الأمر"
+        navLinks={[
+          { href: '/parent', label: 'متابعة الأبناء' },
+          { href: '/', label: 'الرئيسية' },
+          { href: '/for-parents', label: 'دليل ولي الأمر' },
+        ]}
       />
 
       <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="tadrik-card p-6">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="h-5 w-5 text-emerald-600" />
             <h1 className="text-xl font-bold text-slate-900 dark:text-slate-50">متابعة ولي الأمر الآمنة</h1>

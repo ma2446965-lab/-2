@@ -23,17 +23,19 @@ interface SessionItem {
 
 export function FocusClient({
   tasks,
+  initialTaskId,
   initialSessions,
   initialSummary,
   initialBySubject,
 }: {
   tasks: TaskOption[];
+  initialTaskId?: string;
   initialSessions: SessionItem[];
   initialSummary: { today_mins: number; week_mins: number; completed_count: number };
   initialBySubject: { subject_name: string; color_hex: string; minutes: number }[];
 }) {
   const [presetMins, setPresetMins] = useState(25);
-  const [selectedTaskId, setSelectedTaskId] = useState(tasks[0]?.id || '');
+  const [selectedTaskId, setSelectedTaskId] = useState(initialTaskId || tasks[0]?.id || '');
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);

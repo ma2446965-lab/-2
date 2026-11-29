@@ -4,8 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AlertCircle, ArrowLeft, Loader2, Shield } from 'lucide-react';
-import { BrandMark } from '@/components/ui/BrandMark';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { PublicHeader } from '@/components/layout/PublicHeader';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,13 +39,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 dark:bg-slate-950">
-      <div className="mx-auto mb-6 flex max-w-md items-center justify-between">
-        <BrandMark />
-        <ThemeToggle />
-      </div>
-
-      <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+    <div className="min-h-screen">
+      <PublicHeader />
+      <div className="px-4 py-10">
+        <div className="tadrik-card mx-auto max-w-md p-6 sm:p-8">
         <div className="mb-6 space-y-1">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">تسجيل الدخول</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
@@ -120,6 +116,7 @@ export default function LoginPage() {
             <Shield className="h-3.5 w-3.5" />
             الإدارة تُوجّه تلقائياً لبوابة التحقق متعدد العوامل (/admin)
           </p>
+        </div>
         </div>
       </div>
     </div>

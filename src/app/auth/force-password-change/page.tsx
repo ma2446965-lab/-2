@@ -3,8 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, KeyRound, Loader2 } from 'lucide-react';
-import { BrandMark } from '@/components/ui/BrandMark';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { PublicHeader } from '@/components/layout/PublicHeader';
 
 export default function ForcePasswordChangePage() {
   const router = useRouter();
@@ -39,13 +38,10 @@ export default function ForcePasswordChangePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 dark:bg-slate-950">
-      <div className="mx-auto mb-6 flex max-w-md items-center justify-between">
-        <BrandMark />
-        <ThemeToggle />
-      </div>
-
-      <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+    <div className="min-h-screen">
+      <PublicHeader />
+      <div className="px-4 py-10">
+        <div className="tadrik-card mx-auto max-w-md p-6 sm:p-8">
         <div className="mb-5 flex items-center gap-2.5">
           <KeyRound className="h-5 w-5 text-amber-600" />
           <h1 className="text-xl font-bold text-slate-900 dark:text-slate-50">تغيير كلمة المرور الإلزامي</h1>
@@ -103,6 +99,7 @@ export default function ForcePasswordChangePage() {
             حفظ كلمة المرور والمتابعة
           </button>
         </form>
+        </div>
       </div>
     </div>
   );

@@ -40,7 +40,7 @@ export default async function StudentSubscriptionPage() {
   const student = onboarding.profile!;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen">
       <AppShellHeader
         brandAr={cfg.brand.name_ar}
         brandEn={cfg.brand.name_en}
@@ -49,8 +49,9 @@ export default async function StudentSubscriptionPage() {
         roleLabel="الاشتراك والتفعيل"
         codeBadge={student.student_code}
         navLinks={STUDENT_NAV_LINKS}
+        showBottomDock
       />
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-4xl px-4 pt-5 pb-28 sm:px-6 md:pb-12">
         <SubscriptionClient
           studentCode={student.student_code}
           fullName={session.user.fullName}

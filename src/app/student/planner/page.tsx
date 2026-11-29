@@ -21,7 +21,7 @@ export default async function StudentPlannerPage() {
   const student = onboarding.profile!;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen">
       <AppShellHeader
         brandAr={cfg.brand.name_ar}
         brandEn={cfg.brand.name_en}
@@ -30,8 +30,9 @@ export default async function StudentPlannerPage() {
         roleLabel="المخطط اليومي والمتراكم"
         codeBadge={student.student_code}
         navLinks={STUDENT_NAV_LINKS}
+        showBottomDock
       />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 pt-5 pb-28 sm:px-6 md:pb-12 lg:px-8">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-50">
             المخطط اليومي وتعويض الدروس الفائتة

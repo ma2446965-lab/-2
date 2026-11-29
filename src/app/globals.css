@@ -3,9 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #f8fafc;
+  --bg-canvas: #f6f9fb;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
+  --bg-subtle: #eef3f7;
   --border-hairline: #e2e8f0;
   --text-primary: #0f172a;
   --text-secondary: #475569;
@@ -16,10 +16,10 @@
 }
 
 .dark {
-  --bg-canvas: #0b1120;
-  --bg-surface: #111827;
-  --bg-subtle: #1e293b;
-  --border-hairline: #1f2937;
+  --bg-canvas: #060b16;
+  --bg-surface: #0d1526;
+  --bg-subtle: #162033;
+  --border-hairline: #1e293b;
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
@@ -34,10 +34,21 @@ html {
 
 body {
   background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(13, 148, 136, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 15% 15%, rgba(79, 70, 229, 0.05), transparent);
+  background-attachment: fixed;
   color: var(--text-primary);
   font-family: "IBM Plex Sans Arabic", "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(20, 184, 166, 0.14), transparent),
+    radial-gradient(ellipse 60% 40% at 15% 15%, rgba(99, 102, 241, 0.09), transparent);
 }
 
 .font-mono-code {
@@ -47,6 +58,75 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes tadrikDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes tadrikFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tadrikPillFloat {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tadrik-drawer {
+  animation: tadrikDrawerIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tadrik-fade {
+  animation: tadrikFadeIn 200ms ease-out forwards;
+}
+
+.animate-tadrik-pill {
+  animation: tadrikPillFloat 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tadrik-card {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.dark .tadrik-card {
+  border-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(13, 21, 38, 0.85);
+  box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.45);
+}
+
+.tadrik-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(13, 148, 136, 0.38);
+  box-shadow: 0 14px 32px -10px rgba(13, 148, 136, 0.16);
+}
+
+.dark .tadrik-card-hover:hover {
+  border-color: rgba(20, 184, 166, 0.42);
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
 }
 
 @layer base {

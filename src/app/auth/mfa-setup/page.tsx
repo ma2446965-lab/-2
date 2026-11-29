@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AlertCircle, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react';
-import { BrandMark } from '@/components/ui/BrandMark';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { PublicHeader } from '@/components/layout/PublicHeader';
 
 export default function MfaSetupPage() {
   const router = useRouter();
@@ -65,13 +64,10 @@ export default function MfaSetupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 dark:bg-slate-950">
-      <div className="mx-auto mb-6 flex max-w-lg items-center justify-between">
-        <BrandMark />
-        <ThemeToggle />
-      </div>
-
-      <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+    <div className="min-h-screen">
+      <PublicHeader />
+      <div className="px-4 py-10">
+        <div className="tadrik-card mx-auto max-w-lg p-6 sm:p-8">
         {loading ? (
           <div className="flex items-center justify-center py-10 text-sm text-slate-500">
             <Loader2 className="ml-2 h-4 w-4 animate-spin" />
@@ -160,6 +156,7 @@ export default function MfaSetupPage() {
             </form>
           </div>
         )}
+        </div>
       </div>
     </div>
   );

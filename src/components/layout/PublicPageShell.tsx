@@ -28,8 +28,8 @@ export async function PublicPageShell({
         dashboardHref={dashboardHref}
       />
       <main className="flex-1">
-        <section className="border-b border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-950">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-2">
+        <section className="mx-auto max-w-5xl px-4 pt-10 pb-6 sm:px-6 lg:px-8">
+          <div className="tadrik-card p-6 sm:p-8 space-y-2">
             <h1 className="text-2xl font-bold text-slate-900 sm:text-4xl dark:text-slate-50">{title}</h1>
             {subtitle && (
               <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
@@ -38,7 +38,7 @@ export async function PublicPageShell({
             )}
           </div>
         </section>
-        <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">{children}</section>
+        <section className="mx-auto max-w-5xl px-4 pb-14 pt-2 sm:px-6 lg:px-8">{children}</section>
       </main>
       <PublicFooter
         brandAr={cfg.brand.name_ar}

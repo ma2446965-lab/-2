@@ -29,7 +29,7 @@ export default async function TeacherWorkspacePage() {
   const teacher = dash?.teacher;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen">
       <AppShellHeader
         brandAr={cfg.brand.name_ar}
         brandEn={cfg.brand.name_en}
@@ -37,10 +37,15 @@ export default async function TeacherWorkspacePage() {
         userName={session.user.fullName}
         roleLabel={`بوابة المدرس • ${teacher?.specialization || ''}`}
         codeBadge={teacher?.teacher_code}
+        navLinks={[
+          { href: '/teacher', label: 'لوحة المدرس' },
+          { href: '/', label: 'الرئيسية' },
+          { href: '/for-teachers', label: 'دليل المدرسين' },
+        ]}
       />
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="tadrik-card flex flex-wrap items-center justify-between gap-4 p-6">
           <div>
             <div className="flex items-center gap-2.5">
               <h1 className="text-xl font-bold text-slate-900 dark:text-slate-50">لوحة المدرس</h1>

@@ -5,18 +5,23 @@ export function BrandMark({
   nameEn = 'Tadrik',
   href = '/',
   compact = false,
+  centered = false,
 }: {
   nameAr?: string;
   nameEn?: string;
   href?: string;
   compact?: boolean;
+  centered?: boolean;
 }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-2.5 group">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs transition-transform group-hover:scale-[1.03] dark:bg-teal-500">
+    <Link
+      href={href}
+      className={`group inline-flex items-center gap-2.5 select-none ${centered ? 'justify-center' : ''}`}
+    >
+      <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 via-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/25 ring-1 ring-white/20 transition-all duration-200 group-hover:scale-[1.05] group-hover:shadow-md group-hover:shadow-teal-500/30">
         <svg
-          width="20"
-          height="20"
+          width="19"
+          height="19"
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
@@ -36,11 +41,11 @@ export function BrandMark({
         </svg>
       </span>
       {!compact && (
-        <span className="flex flex-col leading-tight">
-          <span className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-50">
+        <span className="flex flex-col leading-tight text-right">
+          <span className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-slate-50">
             {nameAr}
           </span>
-          <span className="text-[11px] font-medium tracking-wide text-slate-500 dark:text-slate-400">
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-teal-700/80 dark:text-teal-400/85">
             {nameEn}
           </span>
         </span>

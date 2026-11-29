@@ -17,7 +17,7 @@ export default async function StudentOnboardingPage() {
   const student = state.profile!;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
+    <div className="min-h-screen">
       <AppShellHeader
         brandAr={cfg.brand.name_ar}
         brandEn={cfg.brand.name_en}
@@ -26,8 +26,9 @@ export default async function StudentOnboardingPage() {
         roleLabel="إعداد الملف الدراسي"
         codeBadge={student.student_code}
         navLinks={STUDENT_NAV_LINKS}
+        showBottomDock
       />
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-3xl px-4 pt-5 pb-28 sm:px-6 md:pb-12">
         <div className="mb-6 space-y-1">
           <p className="text-xs font-semibold text-teal-600">
             {student.system_name} • {student.grade_name} • {student.track_name}

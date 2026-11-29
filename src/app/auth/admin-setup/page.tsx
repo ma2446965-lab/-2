@@ -3,8 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AlertCircle, CheckCircle2, Lock, Loader2, ShieldAlert } from 'lucide-react';
-import { BrandMark } from '@/components/ui/BrandMark';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { PublicHeader } from '@/components/layout/PublicHeader';
 
 export default function AdminSetupPage() {
   const [statusLoading, setStatusLoading] = useState(true);
@@ -53,13 +52,10 @@ export default function AdminSetupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10 dark:bg-slate-950">
-      <div className="mx-auto mb-6 flex max-w-md items-center justify-between">
-        <BrandMark />
-        <ThemeToggle />
-      </div>
-
-      <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+    <div className="min-h-screen">
+      <PublicHeader />
+      <div className="px-4 py-10">
+        <div className="tadrik-card mx-auto max-w-md p-6 sm:p-8">
         {statusLoading ? (
           <div className="flex items-center justify-center py-10 text-sm text-slate-500">
             <Loader2 className="ml-2 h-4 w-4 animate-spin" />
@@ -159,6 +155,7 @@ export default function AdminSetupPage() {
             </form>
           </div>
         )}
+        </div>
       </div>
     </div>
   );
