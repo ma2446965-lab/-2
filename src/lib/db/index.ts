@@ -60,6 +60,41 @@ async function ensurePgliteMigrations(db: PGlite) {
   }
 }
 
+async function createPgPoolWithFallback(dbUrl: string): Promise<Pool> {
+  const { Pool: PgPool } = await import('pg');
+  const parsed = new URL(dbUrl);
+  const hostsToTry = [parsed.hostname];
+  const poolerMatch = parsed.hostname.match(/^aws-0-([a-z0-9-]+)\.pooler\.supabase\.com$/i);
+  if (poolerMatch) {
+    hostsToTry.push(`aws-1-${poolerMatch[1]}.pooler.supabase.com`);
+    hostsToTry.push(`aws-2-${poolerMatch[1]}.pooler.supabase.com`);
+  }
+
+  let lastError: Error | null = null;
+  for (const host of hostsToTry) {
+    const isLocal = host === 'localhost' || host === '127.0.0.1';
+    const pool = new PgPool({
+      host,
+      port: parsed.port ? Number(parsed.port) : 5432,
+      user: decodeURIComponent(parsed.username),
+      password: decodeURIComponent(parsed.password),
+      database: decodeURIComponent(parsed.pathname.replace(/^\//, '')) || 'postgres',
+      max: process.env.VERCEL ? 5 : 15,
+      idleTimeoutMillis: 20_000,
+      connectionTimeoutMillis: 8_000,
+      ssl: isLocal ? false : { rejectUnauthorized: false },
+    });
+    try {
+      await pool.query('SELECT 1');
+      return pool;
+    } catch (err) {
+      lastError = err as Error;
+      await pool.end().catch(() => {});
+    }
+  }
+  throw lastError ?? new Error('PostgreSQL connection failed');
+}
+
 async function initDatabase(): Promise<void> {
   if (state.driver) return;
 
@@ -68,18 +103,7 @@ async function initDatabase(): Promise<void> {
 
   if (preferredDriver === 'pg' || (preferredDriver === 'auto' && dbUrl)) {
     try {
-      const { Pool: PgPool } = await import('pg');
-      const pool = new PgPool({
-        connectionString: dbUrl,
-        max: process.env.VERCEL ? 5 : 15,
-        idleTimeoutMillis: 30_000,
-        connectionTimeoutMillis: 8_000,
-        ssl: dbUrl?.includes('localhost') || dbUrl?.includes('127.0.0.1')
-          ? false
-          : { rejectUnauthorized: false },
-      });
-      await pool.query('SELECT 1');
-      state.pgPool = pool;
+      state.pgPool = await createPgPoolWithFallback(dbUrl!);
       state.driver = 'pg';
       return;
     } catch (err) {
