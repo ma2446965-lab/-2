@@ -166,7 +166,7 @@ export function PlannerClient({
 
       {/* Top Row: Today's Capacity-Bounded Plan + Backlog Alert */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-4 tadrik-card min-w-0 p-5 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
@@ -272,7 +272,7 @@ export function PlannerClient({
       <div className="grid gap-6 lg:grid-cols-2">
         <form
           onSubmit={handleCreateLesson}
-          className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-3 tadrik-card min-w-0 p-5"
         >
           <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
             <CalendarClock className="h-4 w-4 text-teal-600" />
@@ -332,7 +332,7 @@ export function PlannerClient({
 
         <form
           onSubmit={handleCreateTask}
-          className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-3 tadrik-card min-w-0 p-5"
         >
           <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
             <Plus className="h-4 w-4 text-indigo-600" />
@@ -381,7 +381,7 @@ export function PlannerClient({
               <button
                 type="submit"
                 disabled={busy === 'create_task'}
-                className="flex-1 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
+                className="min-w-0 flex-1 rounded-xl bg-teal-600 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-700 disabled:opacity-50"
               >
                 إضافة المهمة
               </button>
@@ -391,7 +391,7 @@ export function PlannerClient({
       </div>
 
       {/* Lessons List with Attendance & Auto-Recovery Trigger */}
-      <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="space-y-3 tadrik-card min-w-0 p-5">
         <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
           سجل الحصص وحالة الحضور ({lessons.length})
         </h3>
@@ -462,7 +462,7 @@ export function PlannerClient({
       </div>
 
       {/* Tasks List with Complete & Split */}
-      <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="space-y-3 tadrik-card min-w-0 p-5">
         <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
           قائمة المهام النشطة ({activeTasks.length}) — المنجزة ({completedTasks.length})
         </h3>

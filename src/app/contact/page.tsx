@@ -15,7 +15,7 @@ export default async function ContactPage() {
           href={waHref}
           target="_blank"
           rel="noreferrer"
-          className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-teal-400 dark:border-slate-800 dark:bg-slate-900"
+          className="flex items-start gap-4 tadrik-card tadrik-card-hover min-w-0 p-6 transition-colors hover:border-teal-400"
         >
           <MessageCircle className="h-6 w-6 text-teal-600 shrink-0" />
           <div>
@@ -25,7 +25,7 @@ export default async function ContactPage() {
           </div>
         </a>
 
-        <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-start gap-4 tadrik-card tadrik-card-hover min-w-0 p-6">
           <Mail className="h-6 w-6 text-indigo-600 shrink-0" />
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">البريد الرسمي للدعم والخصوصية</h2>

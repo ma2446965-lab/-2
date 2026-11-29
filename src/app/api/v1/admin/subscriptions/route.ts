@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { invalidateCacheByPrefix } from '@/lib/cache';
 import { dbQuery } from '@/lib/db';
 import { getRequestMeta, requireSuperAdminApi } from '@/lib/auth/session';
 import { writeAuditLog } from '@/lib/security/audit';
@@ -71,6 +72,7 @@ export async function PATCH(req: Request) {
           data.isActive ?? null,
         ],
       );
+      invalidateCacheByPrefix('plans:');
       await writeAuditLog({
         actorUserId: guard.session.user.id,
         actorRole: 'super_admin',

@@ -78,7 +78,7 @@ export default async function HomePage() {
         dashboardHref={dashboardHref}
       />
 
-      <main className="flex-1">
+      <main className="min-w-0 flex-1">
         {/* Hero */}
         <section className="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

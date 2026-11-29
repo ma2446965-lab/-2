@@ -25,7 +25,7 @@ export default async function StatusPage() {
 
   return (
     <PublicPageShell title="حالة النظام" subtitle="مؤشر الجاهزية الفورية لخوادم تادريك وقواعد البيانات.">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card p-6">
         <dl className="grid gap-4 sm:grid-cols-2">
           <div>
             <dt className="text-xs text-slate-500">الحالة العامة</dt>

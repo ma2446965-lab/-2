@@ -193,7 +193,7 @@ export function ExamsClient({
       <div className="grid gap-6 lg:grid-cols-2">
         <form
           onSubmit={handleCreateExam}
-          className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-3 tadrik-card min-w-0 p-5"
         >
           <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
             <Plus className="h-4 w-4 text-teal-600" />
@@ -257,7 +257,7 @@ export function ExamsClient({
 
         <form
           onSubmit={handleRecordResult}
-          className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+          className="space-y-3 tadrik-card min-w-0 p-5"
         >
           <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
             <Award className="h-4 w-4 text-emerald-600" />
@@ -322,7 +322,7 @@ export function ExamsClient({
       </div>
 
       {/* Subject Averages */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h3 className="mb-3 text-base font-bold text-slate-900 dark:text-slate-100">
           متوسطاتك الفعلية حسب المادة
         </h3>
@@ -349,7 +349,7 @@ export function ExamsClient({
 
       {/* Gradebook + Topic Mastery */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-3 tadrik-card min-w-0 p-5 lg:col-span-7">
           <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
             سجل الدرجات الفعلية ({results.length})
           </h3>
@@ -384,7 +384,7 @@ export function ExamsClient({
           )}
         </div>
 
-        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-3 tadrik-card min-w-0 p-5 lg:col-span-5">
           <h3 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100">
             <BookOpenCheck className="h-4 w-4 text-teal-600" />
             تحليل إتقان الوحدات

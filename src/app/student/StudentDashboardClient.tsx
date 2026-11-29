@@ -61,7 +61,7 @@ export function ConsentManagerClient({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+    <div className="tadrik-card min-w-0 p-5">
       <div className="mb-3 flex items-center gap-2">
         <ShieldCheck className="h-5 w-5 text-teal-600" />
         <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">

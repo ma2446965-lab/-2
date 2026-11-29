@@ -49,7 +49,7 @@ export default async function FeaturesPage() {
           return (
             <div
               key={item.title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+              className="tadrik-card tadrik-card-hover min-w-0 p-6"
             >
               <Icon className="mb-3 h-6 w-6 text-teal-600" />
               <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{item.title}</h2>

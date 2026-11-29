@@ -24,7 +24,7 @@ export function TeachersAdminClient({ teachers }: { teachers: AdminTeacherRow[] 
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <div className="overflow-hidden tadrik-card min-w-0">
       <div className="overflow-x-auto">
         <table className="w-full text-right text-xs">
           <thead>

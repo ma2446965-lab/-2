@@ -50,7 +50,7 @@ export function AcademicAdminClient({ taxonomy }: { taxonomy: AcademicTaxonomyBu
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h2 className="mb-3 text-base font-bold">الأنظمة التعليمية ({taxonomy.systems.length})</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {taxonomy.systems.map((sys) => (
@@ -73,7 +73,7 @@ export function AcademicAdminClient({ taxonomy }: { taxonomy: AcademicTaxonomyBu
 
       <form
         onSubmit={addSubject}
-        className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900"
+        className="tadrik-card min-w-0 p-5 space-y-4"
       >
         <h2 className="text-base font-bold">إضافة مادة دراسية جديدة</h2>
         <div className="grid gap-3 sm:grid-cols-3 text-xs">
@@ -146,7 +146,7 @@ export function AcademicAdminClient({ taxonomy }: { taxonomy: AcademicTaxonomyBu
         </button>
       </form>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h2 className="mb-3 text-base font-bold">المواد المرجعية الحالية ({taxonomy.subjects.length})</h2>
         <div className="max-h-96 overflow-y-auto">
           <table className="w-full text-right text-xs">

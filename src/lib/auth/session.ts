@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { dbQuery } from '@/lib/db';
@@ -120,7 +121,7 @@ export async function revokeCurrentSession(): Promise<void> {
   });
 }
 
-export async function getCurrentSession(): Promise<SessionContext | null> {
+export const getCurrentSession = cache(async function getCurrentSession(): Promise<SessionContext | null> {
   const cookieStore = await cookies();
   const rawSigned = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!rawSigned) return null;
@@ -141,6 +142,22 @@ export async function getCurrentSession(): Promise<SessionContext | null> {
     mfa_enabled: boolean;
     theme_mode: string | null;
     locale: string | null;
+    role_codes: string;
+    sp_id: string | null;
+    sp_student_code: string | null;
+    sp_grade_id: string | null;
+    sp_academic_system_id: string | null;
+    sp_academic_year_id: string | null;
+    sp_track_id: string | null;
+    sp_trial_status: string | null;
+    sp_trial_ends_at: string | null;
+    sp_onboarding_completed_at: string | null;
+    tp_id: string | null;
+    tp_teacher_code: string | null;
+    tp_approval_status: string | null;
+    tp_specialization: string | null;
+    pp_id: string | null;
+    pp_relation_type: string | null;
   }>(
     `SELECT
       s.id AS session_id,
@@ -153,10 +170,35 @@ export async function getCurrentSession(): Promise<SessionContext | null> {
       u.must_change_password,
       u.mfa_enabled,
       us.theme_mode,
-      us.locale
+      us.locale,
+      COALESCE(
+        (SELECT string_agg(r.code, ',')
+         FROM public.user_roles ur
+         JOIN public.roles r ON r.id = ur.role_id
+         WHERE ur.user_id = u.id),
+        ''
+      ) AS role_codes,
+      sp.id AS sp_id,
+      sp.student_code AS sp_student_code,
+      sp.grade_id AS sp_grade_id,
+      sp.academic_system_id AS sp_academic_system_id,
+      sp.academic_year_id AS sp_academic_year_id,
+      sp.track_id AS sp_track_id,
+      sp.trial_status AS sp_trial_status,
+      sp.trial_ends_at::text AS sp_trial_ends_at,
+      sp.onboarding_completed_at::text AS sp_onboarding_completed_at,
+      tp.id AS tp_id,
+      tp.teacher_code AS tp_teacher_code,
+      tp.approval_status AS tp_approval_status,
+      tp.specialization AS tp_specialization,
+      pp.id AS pp_id,
+      pp.relation_type AS pp_relation_type
     FROM public.sessions s
     JOIN public.users u ON u.id = s.user_id
     LEFT JOIN public.user_settings us ON us.user_id = u.id
+    LEFT JOIN public.student_profiles sp ON sp.user_id = u.id
+    LEFT JOIN public.teacher_profiles tp ON tp.user_id = u.id
+    LEFT JOIN public.parent_profiles pp ON pp.user_id = u.id
     WHERE s.token_hash = $1
       AND s.revoked_at IS NULL
       AND s.expires_at > now()
@@ -168,88 +210,47 @@ export async function getCurrentSession(): Promise<SessionContext | null> {
   const row = sessionRes.rows[0];
   if (!row) return null;
 
-  const rolesRes = await dbQuery<{ code: RoleCode }>(
-    `SELECT r.code
-     FROM public.user_roles ur
-     JOIN public.roles r ON r.id = ur.role_id
-     WHERE ur.user_id = $1`,
-    [row.user_id],
-  );
-
-  const roles = rolesRes.rows.map((r) => r.code);
+  const roles = row.role_codes
+    .split(',')
+    .map((c) => c.trim())
+    .filter(Boolean) as RoleCode[];
   if (roles.length === 0) return null;
 
   const priorityOrder: RoleCode[] = ['super_admin', 'teacher', 'parent', 'student'];
   const primaryRole = priorityOrder.find((r) => roles.includes(r)) || roles[0];
 
-  let studentProfile: SessionContext['studentProfile'] = null;
-  let teacherProfile: SessionContext['teacherProfile'] = null;
-  let parentProfile: SessionContext['parentProfile'] = null;
+  const studentProfile: SessionContext['studentProfile'] =
+    roles.includes('student') && row.sp_id
+      ? {
+          id: row.sp_id,
+          studentCode: row.sp_student_code || '',
+          gradeId: row.sp_grade_id,
+          academicSystemId: row.sp_academic_system_id,
+          academicYearId: row.sp_academic_year_id,
+          trackId: row.sp_track_id,
+          trialStatus: row.sp_trial_status || 'active',
+          trialEndsAt: row.sp_trial_ends_at,
+          onboardingCompletedAt: row.sp_onboarding_completed_at,
+        }
+      : null;
 
-  if (roles.includes('student')) {
-    const sp = await dbQuery<{
-      id: string;
-      student_code: string;
-      grade_id: string | null;
-      academic_system_id: string | null;
-      academic_year_id: string | null;
-      track_id: string | null;
-      trial_status: string;
-      trial_ends_at: string | null;
-      onboarding_completed_at: string | null;
-    }>(
-      `SELECT id, student_code, grade_id, academic_system_id, academic_year_id, track_id,
-              trial_status, trial_ends_at::text, onboarding_completed_at::text
-       FROM public.student_profiles
-       WHERE user_id = $1 LIMIT 1`,
-      [row.user_id],
-    );
-    if (sp.rows[0]) {
-      const p = sp.rows[0];
-      studentProfile = {
-        id: p.id,
-        studentCode: p.student_code,
-        gradeId: p.grade_id,
-        academicSystemId: p.academic_system_id,
-        academicYearId: p.academic_year_id,
-        trackId: p.track_id,
-        trialStatus: p.trial_status,
-        trialEndsAt: p.trial_ends_at,
-        onboardingCompletedAt: p.onboarding_completed_at,
-      };
-    }
-  }
+  const teacherProfile: SessionContext['teacherProfile'] =
+    roles.includes('teacher') && row.tp_id
+      ? {
+          id: row.tp_id,
+          teacherCode: row.tp_teacher_code || '',
+          approvalStatus: row.tp_approval_status || 'pending',
+          specialization: row.tp_specialization || '',
+        }
+      : null;
 
-  if (roles.includes('teacher')) {
-    const tp = await dbQuery<{
-      id: string;
-      teacher_code: string;
-      approval_status: string;
-      specialization: string;
-    }>(
-      `SELECT id, teacher_code, approval_status, specialization
-       FROM public.teacher_profiles WHERE user_id = $1 LIMIT 1`,
-      [row.user_id],
-    );
-    if (tp.rows[0]) {
-      teacherProfile = {
-        id: tp.rows[0].id,
-        teacherCode: tp.rows[0].teacher_code,
-        approvalStatus: tp.rows[0].approval_status,
-        specialization: tp.rows[0].specialization,
-      };
-    }
-  }
-
-  if (roles.includes('parent')) {
-    const pp = await dbQuery<{ id: string; relation_type: string }>(
-      `SELECT id, relation_type FROM public.parent_profiles WHERE user_id = $1 LIMIT 1`,
-      [row.user_id],
-    );
-    if (pp.rows[0]) {
-      parentProfile = { id: pp.rows[0].id, relationType: pp.rows[0].relation_type };
-    }
-  }
+  const parentProfile: SessionContext['parentProfile'] =
+    roles.includes('parent') && row.pp_id
+      ? {
+          id: row.pp_id,
+          relationType: row.pp_relation_type || 'guardian',
+        }
+      : null;
 
   return {
     sessionId: row.session_id,
@@ -273,7 +274,7 @@ export async function getCurrentSession(): Promise<SessionContext | null> {
       locale: (row.locale as 'ar-EG' | 'en') || 'ar-EG',
     },
   };
-}
+});
 
 export function getHomePathForSession(session: SessionContext): string {
   if (session.user.mustChangePassword) return '/auth/force-password-change';

@@ -62,7 +62,7 @@ export default async function AdminOverviewPage() {
         {kpiCards.map((c) => (
           <div
             key={c.label}
-            className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+            className="tadrik-card min-w-0 p-4"
           >
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{c.label}</p>
             <p className={`tabular-nums mt-2 text-2xl font-bold ${c.tone}`}>{c.value}</p>
@@ -74,7 +74,7 @@ export default async function AdminOverviewPage() {
       <AdminChartsClient charts={overview.charts} />
 
       {/* Pending WhatsApp Subscription Requests Quick Queue */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
             طلبات الاشتراك المعلقة ({pendingRequests.length})

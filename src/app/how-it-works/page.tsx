@@ -17,7 +17,7 @@ export default async function HowItWorksPage() {
         {steps.map((s) => (
           <div
             key={s.num}
-            className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900"
+            className="flex flex-col gap-3 tadrik-card tadrik-card-hover min-w-0 p-6 sm:flex-row sm:items-center"
           >
             <span className="font-mono-code text-2xl font-bold text-teal-600 dark:text-teal-400">{s.num}</span>
             <div>

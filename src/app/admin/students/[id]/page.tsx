@@ -75,7 +75,7 @@ export default async function AdminStudentDetailPage({
       {/* 16 Structured Sections */}
       <div className="grid gap-4 md:grid-cols-2">
         {/* 1. Personal & Contact */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">1. البيانات الشخصية والتواصل</h2>
           <p><span className="text-slate-500">الاسم:</span> {p.full_name}</p>
           <p><span className="text-slate-500">الهاتف:</span> <span className="font-mono-code" dir="ltr">{p.phone_e164}</span></p>
@@ -84,7 +84,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 2. Account & Security */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">2. حالة الحساب والتحقق والأمان</h2>
           <p><span className="text-slate-500">الحالة:</span> <StatusBadge status={p.account_status} /></p>
           <p><span className="text-slate-500">تاريخ التسجيل:</span> <span className="tabular-nums">{p.created_at.slice(0, 16)}</span></p>
@@ -93,7 +93,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 3. Academic Profile */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">3. البيانات الدراسية</h2>
           <p><span className="text-slate-500">النظام التعليمي:</span> {p.system_name || '—'}</p>
           <p><span className="text-slate-500">الصف الدراسي:</span> {p.grade_name || '—'}</p>
@@ -102,7 +102,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 4. Subjects & Platforms */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">4. المواد والمدرسون ({detail.subjects.length})</h2>
           {detail.subjects.length === 0 ? (
             <p className="text-slate-500">لم يختر الطالب مواد بعد.</p>
@@ -119,7 +119,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 5. Linked Teacher Classes */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">5. مجموعات المدرسين المرتبطة ({detail.teachers.length})</h2>
           {detail.teachers.length === 0 ? (
             <p className="text-slate-500">غير منضم لأي مجموعة مدرس على المنصة.</p>
@@ -134,7 +134,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 6. Lessons & Attendance */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">6. الحصص وحضور الدروس ({detail.lessons.length})</h2>
           {detail.lessons.length === 0 ? (
             <p className="text-slate-500">لا توجد حصص مسجلة بعد.</p>
@@ -149,7 +149,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 7. Tasks & Backlog */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">7. المهام والمتراكمات ({detail.tasks.length})</h2>
           {detail.tasks.length === 0 ? (
             <p className="text-slate-500">لا توجد مهام مسجلة.</p>
@@ -164,7 +164,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 8. Scheduled Exams */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">8. الامتحانات المجدولة ({detail.exams.length})</h2>
           {detail.exams.length === 0 ? (
             <p className="text-slate-500">لا توجد امتحانات مسجلة.</p>
@@ -179,7 +179,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 9. Exam Results (Actual vs AI Estimate separation) */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">9. الدرجات الفعلية مقابل التقديرات ({detail.results.length})</h2>
           {detail.results.length === 0 ? (
             <p className="text-slate-500">لا توجد نتائج اختبارات بعد.</p>
@@ -194,7 +194,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 10. Topic Mastery */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">10. إتقان الموضوعات الدراسية ({detail.mastery.length})</h2>
           {detail.mastery.length === 0 ? (
             <p className="text-slate-500">لا توجد مؤشرات إتقان مسجلة بعد.</p>
@@ -209,7 +209,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 11. Study Settings & Onboarding */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">11. تفضيلات الجدول والإعداد</h2>
           <p><span className="text-slate-500">سعة المذاكرة اليومية:</span> {p.daily_study_capacity_mins} دقيقة</p>
           <p><span className="text-slate-500">النافذة المفضلة:</span> {p.preferred_study_window}</p>
@@ -217,7 +217,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 12. Free Trial Status */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">12. حالة التجربة المجانية 7 أيام</h2>
           <p><span className="text-slate-500">الحالة:</span> <StatusBadge status={p.trial_status} /></p>
           <p><span className="text-slate-500">بداية التجربة:</span> {p.trial_starts_at ? p.trial_starts_at.slice(0, 10) : '—'}</p>
@@ -225,7 +225,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 13. WhatsApp Subscription Requests */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">13. طلبات الاشتراك عبر واتساب ({detail.requests.length})</h2>
           {detail.requests.length === 0 ? (
             <p className="text-slate-500">لا توجد طلبات اشتراك.</p>
@@ -242,7 +242,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 14. Subscriptions History */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">14. الاشتراكات النشطة والسابقة ({detail.subscriptions.length})</h2>
           {detail.subscriptions.length === 0 ? (
             <p className="text-slate-500">لا توجد اشتراكات مسجلة.</p>
@@ -260,7 +260,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 15. Payments History */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-2 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-2">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">15. سجل المدفوعات ({detail.payments.length})</h2>
           {detail.payments.length === 0 ? (
             <p className="text-slate-500">لا توجد مدفوعات موثقة.</p>
@@ -278,7 +278,7 @@ export default async function AdminStudentDetailPage({
         </section>
 
         {/* 16. PDPL Consents & Audit Trail */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 text-xs space-y-3 dark:border-slate-800 dark:bg-slate-900">
+        <section className="tadrik-card min-w-0 p-5 text-xs space-y-3">
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">16. موافقات الخصوصية (PDPL) وسجل التدقيق</h2>
           <div className="space-y-1">
             {detail.consents.map((c) => (

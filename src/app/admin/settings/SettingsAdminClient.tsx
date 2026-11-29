@@ -35,7 +35,7 @@ export function SettingsAdminClient({ config }: { config: PlatformConfig }) {
       )}
 
       {/* Brand Config */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5 space-y-4">
         <h2 className="text-base font-bold">الهوية والاسم التجاري (Brand Settings)</h2>
         <div className="grid gap-3 sm:grid-cols-2 text-xs">
           <div>
@@ -76,7 +76,7 @@ export function SettingsAdminClient({ config }: { config: PlatformConfig }) {
       </div>
 
       {/* Trial Config */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5 space-y-4">
         <h2 className="text-base font-bold">التجربة المجانية وحدود الاستخدام</h2>
         <div className="grid gap-3 sm:grid-cols-3 text-xs">
           <div>
@@ -119,7 +119,7 @@ export function SettingsAdminClient({ config }: { config: PlatformConfig }) {
       </div>
 
       {/* Support & WhatsApp */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5 space-y-4">
         <h2 className="text-base font-bold">رقم الدعم والاشتراكات (WhatsApp)</h2>
         <div className="grid gap-3 sm:grid-cols-3 text-xs">
           <div>

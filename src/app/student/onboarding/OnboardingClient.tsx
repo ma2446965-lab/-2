@@ -101,7 +101,7 @@ export function OnboardingClient({
         </div>
       )}
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h2 className="mb-1 text-base font-bold text-slate-900 dark:text-slate-100">
           1. اختر موادك الدراسية وحدد مدرسيك (اختياري)
         </h2>
@@ -162,7 +162,7 @@ export function OnboardingClient({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h2 className="mb-3 text-base font-bold text-slate-900 dark:text-slate-100">
           2. وقت المذاكرة اليومي المفضل
         </h2>

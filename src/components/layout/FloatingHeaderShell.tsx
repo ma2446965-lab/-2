@@ -157,6 +157,15 @@ export function FloatingHeaderShell({
   }, [pathname]);
 
   useEffect(() => {
+    const targets = navItems.slice(0, 6);
+    for (const item of targets) {
+      if (item.href && item.href !== pathname) {
+        router.prefetch(item.href);
+      }
+    }
+  }, [navItems, pathname, router]);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(false);
@@ -200,9 +209,9 @@ export function FloatingHeaderShell({
 
   return (
     <>
-      {/* Centered Floating Capsule Header */}
-      <header className="pointer-events-none sticky top-3 z-40 w-full px-3 sm:top-4 sm:px-6">
-        <div className="animate-tadrik-pill pointer-events-auto mx-auto grid h-14 max-w-2xl grid-cols-[44px_1fr_44px] items-center rounded-full border border-slate-200/90 bg-white/85 px-2 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-slate-900/85 dark:shadow-[0_16px_42px_-12px_rgba(0,0,0,0.7)]">
+      {/* Centered Floating Capsule Header with smooth top fade mask */}
+      <header className="pointer-events-none sticky top-0 z-40 w-full bg-gradient-to-b from-[var(--bg-canvas)]/95 via-[var(--bg-canvas)]/75 to-transparent px-3 pt-3 pb-3 sm:px-6 sm:pt-4">
+        <div className="animate-tadrik-pill pointer-events-auto mx-auto grid h-14 max-w-2xl grid-cols-[44px_1fr_44px] items-center rounded-full border border-slate-200/90 bg-white/95 px-2 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-slate-900/95 dark:shadow-[0_16px_42px_-12px_rgba(0,0,0,0.75)]">
           {/* Right side in RTL: 3-line Sidebar Drawer Trigger */}
           <button
             type="button"

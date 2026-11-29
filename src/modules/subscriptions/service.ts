@@ -1,3 +1,4 @@
+import { getOrSetCached } from '@/lib/cache';
 import { dbQuery, withTransaction } from '@/lib/db';
 import { writeAuditLog } from '@/lib/security/audit';
 import { generateOpaqueToken, generatePublicCode, sha256Hex, toWhatsAppDigits } from '@/lib/security/crypto';
@@ -22,29 +23,31 @@ export interface EffectiveEntitlement {
 }
 
 export async function getSubscriptionPlans(includeInactive = false) {
-  const res = await dbQuery<{
-    id: string;
-    code: string;
-    name_ar: string;
-    name_en: string;
-    billing_cycle: string;
-    duration_days: number;
-    price_egp: number;
-    description_ar: string | null;
-    features_json: string[];
-    quotas_json: Record<string, number>;
-    is_active: boolean;
-    is_featured: boolean;
-    sort_order: number;
-  }>(
-    `SELECT id, code, name_ar, name_en, billing_cycle, duration_days,
-            price_egp::float8, description_ar, features_json, quotas_json,
-            is_active, is_featured, sort_order
-     FROM public.subscription_plans
-     ${includeInactive ? '' : 'WHERE is_active = true'}
-     ORDER BY sort_order, price_egp`,
-  );
-  return res.rows;
+  return getOrSetCached(`plans:${includeInactive ? 'all' : 'active'}`, 120_000, async () => {
+    const res = await dbQuery<{
+      id: string;
+      code: string;
+      name_ar: string;
+      name_en: string;
+      billing_cycle: string;
+      duration_days: number;
+      price_egp: number;
+      description_ar: string | null;
+      features_json: string[];
+      quotas_json: Record<string, number>;
+      is_active: boolean;
+      is_featured: boolean;
+      sort_order: number;
+    }>(
+      `SELECT id, code, name_ar, name_en, billing_cycle, duration_days,
+              price_egp::float8, description_ar, features_json, quotas_json,
+              is_active, is_featured, sort_order
+       FROM public.subscription_plans
+       ${includeInactive ? '' : 'WHERE is_active = true'}
+       ORDER BY sort_order, price_egp`,
+    );
+    return res.rows;
+  });
 }
 
 export async function getStudentEffectiveEntitlement(studentId: string): Promise<EffectiveEntitlement> {

@@ -84,9 +84,11 @@ async function createPgPoolWithFallback(dbUrl: string): Promise<Pool> {
       user: decodeURIComponent(parsed.username),
       password: decodeURIComponent(parsed.password),
       database: decodeURIComponent(parsed.pathname.replace(/^\//, '')) || 'postgres',
-      max: process.env.VERCEL ? 5 : 15,
-      idleTimeoutMillis: 20_000,
+      max: process.env.VERCEL ? 10 : 15,
+      idleTimeoutMillis: 25_000,
       connectionTimeoutMillis: 3_500,
+      keepAlive: true,
+      statement_timeout: 10_000,
       ssl: isLocal ? false : { rejectUnauthorized: false },
     });
     try {

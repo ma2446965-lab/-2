@@ -1,3 +1,4 @@
+import { getOrSetCached, invalidateCacheByPrefix } from '@/lib/cache';
 import { dbQuery, withTransaction } from '@/lib/db';
 import { writeAuditLog } from '@/lib/security/audit';
 
@@ -27,44 +28,46 @@ export interface AcademicTaxonomyBundle {
 }
 
 export async function getAcademicTaxonomy(includeInactive = false): Promise<AcademicTaxonomyBundle> {
-  const filter = includeInactive ? '' : 'WHERE is_active = true';
-  const [systems, years, tracks, grades, subjects] = await Promise.all([
-    dbQuery<{ id: string; code: string; name_ar: string; name_en: string; description_ar: string | null; is_active: boolean }>(
-      `SELECT id, code, name_ar, name_en, description_ar, is_active FROM public.academic_systems ${filter} ORDER BY sort_order, name_ar`,
-    ),
-    dbQuery<{ id: string; code: string; label_ar: string; label_en: string; is_current: boolean; is_active: boolean }>(
-      `SELECT id, code, label_ar, label_en, is_current, is_active FROM public.academic_years ${filter} ORDER BY starts_at DESC`,
-    ),
-    dbQuery<{ id: string; code: string; name_ar: string; name_en: string; is_active: boolean }>(
-      `SELECT id, code, name_ar, name_en, is_active FROM public.academic_tracks ${filter} ORDER BY sort_order`,
-    ),
-    dbQuery<{ id: string; academic_system_id: string; code: string; name_ar: string; name_en: string; requires_track: boolean; is_active: boolean }>(
-      `SELECT id, academic_system_id, code, name_ar, name_en, requires_track, is_active FROM public.grades ${filter} ORDER BY sort_order`,
-    ),
-    dbQuery<{
-      id: string;
-      academic_system_id: string | null;
-      grade_id: string | null;
-      track_id: string | null;
-      code: string;
-      name_ar: string;
-      name_en: string;
-      color_hex: string;
-      is_core: boolean;
-      is_active: boolean;
-    }>(
-      `SELECT id, academic_system_id, grade_id, track_id, code, name_ar, name_en, color_hex, is_core, is_active
-       FROM public.subjects ${filter} ORDER BY sort_order, name_ar`,
-    ),
-  ]);
+  return getOrSetCached(`taxonomy:${includeInactive ? 'all' : 'active'}`, 300_000, async () => {
+    const filter = includeInactive ? '' : 'WHERE is_active = true';
+    const [systems, years, tracks, grades, subjects] = await Promise.all([
+      dbQuery<{ id: string; code: string; name_ar: string; name_en: string; description_ar: string | null; is_active: boolean }>(
+        `SELECT id, code, name_ar, name_en, description_ar, is_active FROM public.academic_systems ${filter} ORDER BY sort_order, name_ar`,
+      ),
+      dbQuery<{ id: string; code: string; label_ar: string; label_en: string; is_current: boolean; is_active: boolean }>(
+        `SELECT id, code, label_ar, label_en, is_current, is_active FROM public.academic_years ${filter} ORDER BY starts_at DESC`,
+      ),
+      dbQuery<{ id: string; code: string; name_ar: string; name_en: string; is_active: boolean }>(
+        `SELECT id, code, name_ar, name_en, is_active FROM public.academic_tracks ${filter} ORDER BY sort_order`,
+      ),
+      dbQuery<{ id: string; academic_system_id: string; code: string; name_ar: string; name_en: string; requires_track: boolean; is_active: boolean }>(
+        `SELECT id, academic_system_id, code, name_ar, name_en, requires_track, is_active FROM public.grades ${filter} ORDER BY sort_order`,
+      ),
+      dbQuery<{
+        id: string;
+        academic_system_id: string | null;
+        grade_id: string | null;
+        track_id: string | null;
+        code: string;
+        name_ar: string;
+        name_en: string;
+        color_hex: string;
+        is_core: boolean;
+        is_active: boolean;
+      }>(
+        `SELECT id, academic_system_id, grade_id, track_id, code, name_ar, name_en, color_hex, is_core, is_active
+         FROM public.subjects ${filter} ORDER BY sort_order, name_ar`,
+      ),
+    ]);
 
-  return {
-    systems: systems.rows,
-    years: years.rows,
-    tracks: tracks.rows,
-    grades: grades.rows,
-    subjects: subjects.rows,
-  };
+    return {
+      systems: systems.rows,
+      years: years.rows,
+      tracks: tracks.rows,
+      grades: grades.rows,
+      subjects: subjects.rows,
+    };
+  });
 }
 
 export async function getStudentOnboardingState(studentId: string) {
@@ -253,6 +256,7 @@ export async function adminCreateSubject(params: {
     targetId: res.rows[0].id,
     afterState: { nameAr: params.nameAr, code: params.code },
   });
+  invalidateCacheByPrefix('taxonomy:');
   return res.rows[0].id;
 }
 

@@ -101,7 +101,7 @@ export function SubscriptionsAdminClient({
       )}
 
       {/* Plans Editor */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h2 className="mb-4 text-base font-bold">تعديل الباقات والأسعار (EGP)</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {plans.map((p) => {
@@ -157,7 +157,7 @@ export function SubscriptionsAdminClient({
       </div>
 
       {/* WhatsApp Requests */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h2 className="mb-4 text-base font-bold">طلبات الاشتراك عبر واتساب ({requests.length})</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">
@@ -210,7 +210,7 @@ export function SubscriptionsAdminClient({
       </div>
 
       {/* Verified Payments Ledger */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h2 className="mb-4 text-base font-bold">سجل المدفوعات الموثقة ({payments.length})</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">

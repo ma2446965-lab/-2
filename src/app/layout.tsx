@@ -10,6 +10,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './globals.css';
 import { ThemeProvider } from '@/components/theme/ThemeProvider';
+import { TopProgressBar } from '@/components/layout/TopProgressBar';
 import { getPlatformConfig } from '@/modules/platform/settings';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,7 +43,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen antialiased selection:bg-teal-500/20 selection:text-teal-900 dark:selection:text-teal-200">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <TopProgressBar />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

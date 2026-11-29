@@ -28,7 +28,7 @@ export default async function FaqPage() {
         {faqs.map((f) => (
           <div
             key={f.q}
-            className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+            className="tadrik-card tadrik-card-hover min-w-0 p-6"
           >
             <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">{f.q}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{f.a}</p>

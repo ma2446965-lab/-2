@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { invalidateCacheByPrefix } from '@/lib/cache';
 import { dbQuery } from '@/lib/db';
 import { requireSuperAdminApi } from '@/lib/auth/session';
 import { writeAuditLog } from '@/lib/security/audit';
@@ -74,6 +75,7 @@ export async function POST(req: Request) {
         parsed.data.systemId,
         parsed.data.isActive,
       ]);
+      invalidateCacheByPrefix('taxonomy:');
       await writeAuditLog({
         actorUserId: guard.session.user.id,
         actorRole: 'super_admin',

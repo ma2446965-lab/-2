@@ -70,7 +70,7 @@ export function AdminStudentsClient({
       {/* Filters Bar */}
       <form
         onSubmit={handleFilterSubmit}
-        className="grid gap-3 rounded-2xl border border-slate-200 bg-white p-4 md:grid-cols-12 dark:border-slate-800 dark:bg-slate-900"
+        className="grid gap-3 tadrik-card min-w-0 p-4 md:grid-cols-12"
       >
         <div className="relative md:col-span-4">
           <Search className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 text-slate-400" />
@@ -133,7 +133,7 @@ export function AdminStudentsClient({
         <div className="flex gap-2 md:col-span-2">
           <button
             type="submit"
-            className="flex-1 rounded-xl bg-teal-600 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-700"
+            className="min-w-0 flex-1 rounded-xl bg-teal-600 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-700"
           >
             بحث
           </button>
@@ -149,7 +149,7 @@ export function AdminStudentsClient({
       </form>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div className="overflow-hidden tadrik-card min-w-0">
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3 text-xs text-slate-500 dark:border-slate-800">
           <span>إجمالي النتائج: <strong className="tabular-nums text-slate-900 dark:text-slate-100">{total}</strong> طالب</span>
           {loading && <span>جاري التحديث...</span>}

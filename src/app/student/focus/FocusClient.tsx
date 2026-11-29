@@ -67,6 +67,9 @@ export function FocusClient({
 
   const handleStart = async () => {
     setMsg(null);
+    setSecondsLeft(presetMins * 60);
+    setElapsedSeconds(0);
+    setRunning(true);
     const chosenTask = tasks.find((t) => t.id === selectedTaskId);
     const res = await fetch('/api/v1/student/focus', {
       method: 'POST',
@@ -81,13 +84,11 @@ export function FocusClient({
     });
     const data = await res.json();
     if (!res.ok) {
+      setRunning(false);
       setMsg(data.error || 'تعذر بدء الجلسة');
       return;
     }
     setActiveSessionId(data.sessionId);
-    setSecondsLeft(presetMins * 60);
-    setElapsedSeconds(0);
-    setRunning(true);
   };
 
   const handleFinish = async (status: 'completed' | 'interrupted') => {
@@ -128,7 +129,7 @@ export function FocusClient({
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 text-center lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="space-y-5 tadrik-card min-w-0 p-6 text-center lg:col-span-7">
           <div className="flex flex-wrap justify-center gap-2">
             {[25, 50, 90].map((m) => (
               <button
@@ -139,10 +140,10 @@ export function FocusClient({
                   setPresetMins(m);
                   setSecondsLeft(m * 60);
                 }}
-                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                className={`rounded-full px-4 py-2 text-xs font-bold transition ${
                   presetMins === m
-                    ? 'bg-teal-600 text-white'
-                    : 'border border-slate-200 text-slate-700 dark:border-slate-700 dark:text-slate-200'
+                    ? 'bg-gradient-to-l from-teal-600 to-emerald-600 text-white shadow-sm'
+                    : 'border border-slate-200 bg-white/80 text-slate-700 hover:border-teal-300 dark:border-white/10 dark:bg-slate-800/80 dark:text-slate-200'
                 }`}
               >
                 جلسة {m} دقيقة
@@ -167,7 +168,7 @@ export function FocusClient({
               disabled={Boolean(activeSessionId)}
               value={selectedTaskId}
               onChange={(e) => setSelectedTaskId(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="tadrik-input py-2.5"
             >
               <option value="">مذاكرة حرة بدون مهمة محددة</option>
               {tasks.map((t) => (
@@ -194,9 +195,9 @@ export function FocusClient({
               <button
                 type="button"
                 onClick={handleStart}
-                className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-bold text-white hover:bg-teal-700"
+                className="tadrik-btn-primary px-7 py-3 text-sm"
               >
-                <Play className="h-4 w-4" />
+                <Play className="h-4 w-4 fill-current" />
                 ابدأ جلسة التركيز
               </button>
             ) : (
@@ -224,21 +225,21 @@ export function FocusClient({
 
         <div className="space-y-4 lg:col-span-5">
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="tadrik-card min-w-0 p-4">
               <p className="text-[11px] text-slate-500">تركيز اليوم</p>
               <p className="tabular-nums mt-1 text-xl font-bold">{summary.today_mins}د</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="tadrik-card min-w-0 p-4">
               <p className="text-[11px] text-slate-500">آخر 7 أيام</p>
               <p className="tabular-nums mt-1 text-xl font-bold">{summary.week_mins}د</p>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="tadrik-card min-w-0 p-4">
               <p className="text-[11px] text-slate-500">الجلسات المكتملة</p>
               <p className="tabular-nums mt-1 text-xl font-bold">{summary.completed_count}</p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div className="tadrik-card min-w-0 p-5">
             <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-100">
               <Timer className="h-4 w-4 text-teal-600" />
               توزيع وقت المذاكرة الفعلي حسب المادة
@@ -271,7 +272,7 @@ export function FocusClient({
       </div>
 
       {/* History */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-5">
         <h3 className="mb-3 text-base font-bold text-slate-900 dark:text-slate-100">آخر جلسات التركيز</h3>
         <div className="space-y-2">
           {sessions.length === 0 ? (

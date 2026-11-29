@@ -51,26 +51,27 @@ export function ParentClient({ initialChildren }: { initialChildren: ChildSummar
   };
 
   return (
-    <div className="space-y-6">
-      <form
-        onSubmit={handleLink}
-        className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-      >
-        <h2 className="flex items-center gap-2 text-base font-bold">
-          <Link2 className="h-4 w-4 text-teal-600" />
-          ربط طالب جديد بكود الطالب والموافقة
-        </h2>
-        <p className="text-xs text-slate-500">
+    <div className="min-w-0 space-y-6">
+      <form onSubmit={handleLink} className="tadrik-card space-y-3.5 p-5">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600 dark:bg-teal-950/70 dark:text-teal-400">
+            <Link2 className="h-4 w-4" />
+          </span>
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+            ربط طالب جديد بكود الطالب والموافقة
+          </h2>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
           يشترط وجود موافقة مفعّلة من الطالب في إعدادات الخصوصية («ملخص ولي الأمر») طبقاً للقانون 151/2020.
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid gap-2.5 sm:grid-cols-[1fr_220px_auto]">
           <input
             type="text"
             required
             placeholder="كود الطالب (مثال: ST-26-...)"
             value={studentCode}
             onChange={(e) => setStudentCode(e.target.value)}
-            className="font-mono-code flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs uppercase dark:border-slate-700 dark:bg-slate-950"
+            className="tadrik-input font-mono-code uppercase"
           />
           <input
             type="text"
@@ -78,13 +79,9 @@ export function ParentClient({ initialChildren }: { initialChildren: ChildSummar
             placeholder="آخر 4 أرقام لهاتف ولي الأمر (اختياري)"
             value={last4}
             onChange={(e) => setLast4(e.target.value)}
-            className="w-56 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+            className="tadrik-input"
           />
-          <button
-            type="submit"
-            disabled={busy}
-            className="rounded-xl bg-teal-600 px-5 py-2 text-xs font-bold text-white hover:bg-teal-700"
-          >
+          <button type="submit" disabled={busy} className="tadrik-btn-primary">
             {busy ? 'جارٍ الربط...' : 'ربط ومتابعة'}
           </button>
         </div>
@@ -96,16 +93,13 @@ export function ParentClient({ initialChildren }: { initialChildren: ChildSummar
       </form>
 
       {children.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+        <div className="tadrik-card border-dashed p-6 text-center text-xs text-slate-500">
           لا يوجد طلاب مرتبطون بحسابك حالياً.
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {children.map((ch) => (
-            <div
-              key={ch.student_id}
-              className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-            >
+            <div key={ch.student_id} className="tadrik-card tadrik-card-hover space-y-3 p-5">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold">{ch.full_name}</h3>

@@ -1,3 +1,5 @@
+import { cache } from 'react';
+import { getOrSetCached, invalidateCacheByPrefix } from '@/lib/cache';
 import { dbQuery } from '@/lib/db';
 import { writeAuditLog } from '@/lib/security/audit';
 
@@ -55,23 +57,25 @@ const DEFAULT_CONFIG: PlatformConfig = {
   },
 };
 
-export async function getPlatformConfig(): Promise<PlatformConfig> {
+export const getPlatformConfig = cache(async function getPlatformConfig(): Promise<PlatformConfig> {
   try {
-    const res = await dbQuery<{ key: string; value_json: Record<string, unknown> }>(
-      'SELECT key, value_json FROM public.platform_settings',
-    );
-    const merged: PlatformConfig = structuredClone(DEFAULT_CONFIG);
-    for (const row of res.rows) {
-      if (row.key === 'brand') merged.brand = { ...merged.brand, ...(row.value_json as PlatformConfig['brand']) };
-      if (row.key === 'trial') merged.trial = { ...merged.trial, ...(row.value_json as PlatformConfig['trial']) };
-      if (row.key === 'support') merged.support = { ...merged.support, ...(row.value_json as PlatformConfig['support']) };
-      if (row.key === 'notifications') merged.notifications = { ...merged.notifications, ...(row.value_json as PlatformConfig['notifications']) };
-    }
-    return merged;
+    return await getOrSetCached('platform:config', 120_000, async () => {
+      const res = await dbQuery<{ key: string; value_json: Record<string, unknown> }>(
+        'SELECT key, value_json FROM public.platform_settings',
+      );
+      const merged: PlatformConfig = structuredClone(DEFAULT_CONFIG);
+      for (const row of res.rows) {
+        if (row.key === 'brand') merged.brand = { ...merged.brand, ...(row.value_json as PlatformConfig['brand']) };
+        if (row.key === 'trial') merged.trial = { ...merged.trial, ...(row.value_json as PlatformConfig['trial']) };
+        if (row.key === 'support') merged.support = { ...merged.support, ...(row.value_json as PlatformConfig['support']) };
+        if (row.key === 'notifications') merged.notifications = { ...merged.notifications, ...(row.value_json as PlatformConfig['notifications']) };
+      }
+      return merged;
+    });
   } catch {
     return DEFAULT_CONFIG;
   }
-}
+});
 
 export async function updatePlatformSetting(params: {
   key: keyof PlatformConfig;
@@ -109,5 +113,6 @@ export async function updatePlatformSetting(params: {
     userAgent: params.userAgent,
   });
 
+  invalidateCacheByPrefix('platform:');
   return nextVal;
 }

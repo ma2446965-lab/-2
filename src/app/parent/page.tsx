@@ -34,7 +34,7 @@ export default async function ParentPortalPage() {
         ]}
       />
 
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+      <main className="mx-auto max-w-5xl min-w-0 space-y-6 px-4 pt-5 pb-16 sm:px-6">
         <div className="tadrik-card p-6">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="h-5 w-5 text-emerald-600" />

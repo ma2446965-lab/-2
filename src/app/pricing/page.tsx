@@ -18,7 +18,7 @@ export default async function PricingPage() {
         {plans.map((p) => (
           <div
             key={p.id}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+            className="tadrik-card tadrik-card-hover flex flex-col justify-between p-6"
           >
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{p.name_ar}</h2>
@@ -37,7 +37,7 @@ export default async function PricingPage() {
             </div>
             <Link
               href="/auth/register"
-              className="mt-6 block rounded-xl bg-teal-600 py-2.5 text-center text-sm font-semibold text-white hover:bg-teal-700"
+              className="tadrik-btn-primary mt-6 w-full"
             >
               ابدأ التجربة المجانية 7 أيام
             </Link>

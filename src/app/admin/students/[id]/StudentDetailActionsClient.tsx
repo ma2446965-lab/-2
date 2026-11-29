@@ -115,7 +115,7 @@ export function StudentDetailActionsClient({
   return (
     <div className="space-y-3">
       {/* Action Buttons Bar */}
-      <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-wrap gap-2 tadrik-card min-w-0 p-4">
         <button
           type="button"
           onClick={() => {
@@ -223,7 +223,7 @@ export function StudentDetailActionsClient({
       {/* Modal Overlay */}
       {modal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
+          <div className="w-full max-w-lg tadrik-card min-w-0 p-6 shadow-xl">
             {modal === 'activate' && (
               <div className="space-y-4">
                 <h3 className="text-lg font-bold">تفعيل اشتراك يدوي — {studentCode}</h3>

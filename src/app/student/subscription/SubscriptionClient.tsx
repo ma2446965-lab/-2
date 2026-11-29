@@ -150,7 +150,7 @@ export function SubscriptionClient({
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5 dark:border-slate-800 dark:bg-slate-900"
+        className="tadrik-card min-w-0 p-6 space-y-5"
       >
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">طلب تفعيل اشتراك جديد</h2>
@@ -263,7 +263,7 @@ export function SubscriptionClient({
       </form>
 
       {/* Previous Requests */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="tadrik-card min-w-0 p-6">
         <h3 className="mb-4 text-base font-bold text-slate-900 dark:text-slate-100">سجل طلبات الاشتراك</h3>
         {requests.length === 0 ? (
           <p className="text-xs text-slate-500">لم ترسل أي طلبات اشتراك بعد.</p>

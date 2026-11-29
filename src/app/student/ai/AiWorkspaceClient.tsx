@@ -78,19 +78,27 @@ export function AiWorkspaceClient({
   const sendChat = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!prompt.trim() || busy) return;
+    const text = prompt.trim();
+    const optimisticId = `temp-${Date.now()}`;
+    setPrompt('');
+    setMessages((prev) => [
+      ...prev,
+      { id: optimisticId, role: 'user', content: text, created_at: new Date().toISOString() },
+    ]);
     setBusy(true);
     setErr(null);
     try {
       const r = await fetch('/api/v1/student/ai', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ kind: 'chat', prompt }),
+        body: JSON.stringify({ kind: 'chat', prompt: text }),
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'تعذر إرسال الرسالة');
-      setPrompt('');
       await reload();
     } catch (e) {
+      setMessages((prev) => prev.filter((m) => m.id !== optimisticId));
+      setPrompt(text);
       setErr((e as Error).message);
     } finally {
       setBusy(false);
@@ -100,7 +108,7 @@ export function AiWorkspaceClient({
   return (
     <div className="space-y-6">
       {/* Quota & Transparency Banner */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col justify-between gap-4 tadrik-card min-w-0 p-5 sm:flex-row sm:items-center">
         <div>
           <div className="flex items-center gap-2">
             <Brain className="h-5 w-5 text-teal-600" />
@@ -135,14 +143,14 @@ export function AiWorkspaceClient({
         {/* Insights List */}
         <div className="space-y-4 lg:col-span-7">
           {insights.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:bg-slate-900">
+            <div className="tadrik-card min-w-0 border-dashed p-6 text-center text-xs text-slate-500">
               اضغط على «توليد تشخيص وتوصية يومية» لتحليل وضعك الدراسي الحالي بأمانة ووضوح.
             </div>
           ) : (
             insights.map((ins) => (
               <div
                 key={ins.id}
-                className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                className="space-y-3 tadrik-card min-w-0 p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-[11px] font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-300">
@@ -207,11 +215,11 @@ export function AiWorkspaceClient({
         </div>
 
         {/* AI Study Coach Chat */}
-        <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col tadrik-card min-w-0 p-5 lg:col-span-5">
           <h3 className="mb-3 text-sm font-bold text-slate-900 dark:text-slate-100">
             اسأل مستشار تادريك الدراسي
           </h3>
-          <div className="mb-3 max-h-80 flex-1 space-y-2.5 overflow-y-auto rounded-xl bg-slate-50 p-3 dark:bg-slate-950">
+          <div className="mb-3 max-h-80 min-w-0 flex-1 space-y-2.5 overflow-y-auto rounded-xl bg-slate-50 p-3 dark:bg-slate-950">
             {messages.length === 0 ? (
               <p className="text-xs text-slate-500">
                 اسألني مثلاً: «إزاي ألم الحصص المتراكمة من غير ما أضغط يومي؟» أو «أركز على إيه للأسبوع الجاي؟»
@@ -237,7 +245,7 @@ export function AiWorkspaceClient({
               placeholder="اكتب سؤالك هنا..."
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
-              className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+              className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
             />
             <button
               type="submit"
