@@ -63,36 +63,42 @@ async function ensurePgliteMigrations(db: PGlite) {
 async function createPgPoolWithFallback(dbUrl: string): Promise<Pool> {
   const { Pool: PgPool } = await import('pg');
   const parsed = new URL(dbUrl);
-  const hostsToTry = [parsed.hostname];
+  const basePort = parsed.port ? Number(parsed.port) : 5432;
+  const targets: Array<{ host: string; port: number }> = [{ host: parsed.hostname, port: basePort }];
   const poolerMatch = parsed.hostname.match(/^aws-0-([a-z0-9-]+)\.pooler\.supabase\.com$/i);
   if (poolerMatch) {
-    hostsToTry.push(`aws-1-${poolerMatch[1]}.pooler.supabase.com`);
-    hostsToTry.push(`aws-2-${poolerMatch[1]}.pooler.supabase.com`);
+    targets.push({ host: `aws-1-${poolerMatch[1]}.pooler.supabase.com`, port: basePort });
+    targets.push({ host: `aws-2-${poolerMatch[1]}.pooler.supabase.com`, port: basePort });
+    if (basePort !== 5432) {
+      targets.push({ host: parsed.hostname, port: 5432 });
+      targets.push({ host: `aws-1-${poolerMatch[1]}.pooler.supabase.com`, port: 5432 });
+    }
   }
 
-  let lastError: Error | null = null;
-  for (const host of hostsToTry) {
-    const isLocal = host === 'localhost' || host === '127.0.0.1';
+  const errors: string[] = [];
+  for (const target of targets) {
+    const isLocal = target.host === 'localhost' || target.host === '127.0.0.1';
     const pool = new PgPool({
-      host,
-      port: parsed.port ? Number(parsed.port) : 5432,
+      host: target.host,
+      port: target.port,
       user: decodeURIComponent(parsed.username),
       password: decodeURIComponent(parsed.password),
       database: decodeURIComponent(parsed.pathname.replace(/^\//, '')) || 'postgres',
       max: process.env.VERCEL ? 5 : 15,
       idleTimeoutMillis: 20_000,
-      connectionTimeoutMillis: 8_000,
+      connectionTimeoutMillis: 3_500,
       ssl: isLocal ? false : { rejectUnauthorized: false },
     });
     try {
       await pool.query('SELECT 1');
       return pool;
     } catch (err) {
-      lastError = err as Error;
+      const e = err as Error & { code?: string };
+      errors.push(`${target.host}:${target.port} => ${e.code ? `[${e.code}] ` : ''}${e.message}`);
       await pool.end().catch(() => {});
     }
   }
-  throw lastError ?? new Error('PostgreSQL connection failed');
+  throw new Error(errors.join(' | ') || 'PostgreSQL connection failed');
 }
 
 async function initDatabase(): Promise<void> {
